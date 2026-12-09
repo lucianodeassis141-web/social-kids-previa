@@ -112,7 +112,7 @@ addEventListener('resize', escalarPC); escalarPC();
 
 /* ---------- painel da loja (demonstração: estoque e pedidos fictícios) ---------- */
 /* Produtos e preços vêm de catalogo.js, o mesmo arquivo que a loja lê. Salvar aqui grava neste navegador e a loja muda na hora. */
-const ADM = { v:'produtos', pf:'todos', of:'todos', sel:5, q:'', ed:null, sw:null, pub:{}, pubSite:'', conf:false };
+const ADM = { v:'produtos', pf:'todos', of:'todos', sel:5, q:'', ed:null, sw:null, pub:{}, pubSite:'', conf:false, abre:5, foco:false };
 const HOJE = new Date(); HOJE.setHours(12, 0, 0, 0);
 const emDias = n => { const d = new Date(HOJE); d.setDate(d.getDate() + n); return d; };
 const fDia = d => d.toLocaleDateString('pt-BR', { weekday:'short', day:'2-digit', month:'2-digit' }).replace('.', '');
@@ -121,14 +121,25 @@ const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '
 const fBRL = v => v.toFixed(2).replace('.', ',');
 const lerBRL = t => { const s = String(t || '').replace(/R\$|\s/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'); const v = parseFloat(s); return s === '' || isNaN(v) ? NaN : Math.round(v * 100) / 100; };
 const PED = [
-  {id:1,n:'Mariana L.',c:'WhatsApp',d:'Terno completo Azul Marinho · tam. 08',ev:'Casamento',f:12,h:'ontem, 23:40',s:'novo'},
-  {id:2,n:'Loja Pequenos Passos',c:'Atacado',d:'24 peças, grade 04 ao 14',ev:null,f:null,h:'hoje, 08:52',s:'novo'},
-  {id:3,n:'Camila R.',c:'Mercado Livre',d:'Terno completo Preto · tam. 06',ev:'Formatura',f:8,h:'hoje, 08:31',s:'novo'},
-  {id:4,n:'Beatriz S.',c:'TikTok Shop',d:'Terno Verde Menta · tam. 10',ev:'Aniversário',f:15,h:'hoje, 08:05',s:'sep'},
-  {id:5,n:'Fernanda A.',c:'Site',d:'Colete e calça Azul Royal · tam. 04 · retira na loja',ev:'Batizado',f:4,h:'hoje, 07:48',s:'pronto'},
-  {id:6,n:'Juliana M.',c:'Shopee',d:'Suspensório e gravata borboleta',ev:null,f:null,h:'hoje, 07:20',s:'pronto'},
-  {id:7,n:'Patrícia C.',c:'Site',d:'Colete e calça Azul Bebê · tam. 04',ev:'Batizado',f:2,h:'ontem, 16:10',s:'env'}
+  {id:1,n:'Mariana L.',c:'WhatsApp',d:'Terno completo Azul Marinho · tam. 08',ev:'Casamento',f:12,h:'ontem, 23:40',s:'novo',
+   it:[['Terno completo Azul Marinho · tam. 08','R$ 349,90']],tot:'R$ 349,90',pg:'Pix pelo link da atendente, pago às 23:46',en:'Sedex · Campinas/SP',md:'1,28 m e 27 kg. A atendente indicou o 08.',ob:'Pediu de madrugada, sem falar com ninguém da loja.'},
+  {id:2,n:'Loja Pequenos Passos',c:'Atacado',d:'24 peças, grade 04 ao 14',ev:null,f:null,h:'hoje, 08:52',s:'novo',
+   it:[['Terno completo Azul Marinho · grade 04 ao 14','12 peças'],['Colete e calça Preto · grade 04 ao 14','12 peças']],tot:'Pela tabela de atacado',pg:'Boleto, cadastro liberado pela Francieli',en:'Transportadora · Varginha/MG',ob:'Primeiro pedido da loja. CNPJ conferido.'},
+  {id:3,n:'Camila R.',c:'Mercado Livre',d:'Terno completo Preto · tam. 06',ev:'Formatura',f:8,h:'hoje, 08:31',s:'novo',
+   it:[['Terno completo Preto · tam. 06','R$ 349,90']],tot:'R$ 349,90',pg:'Mercado Pago, aprovado',en:'Mercado Envios · Belo Horizonte/MG',ob:'Etiqueta do Mercado Livre pronta para imprimir.'},
+  {id:4,n:'Beatriz S.',c:'TikTok Shop',d:'Terno Verde Menta · tam. 10',ev:'Aniversário',f:15,h:'hoje, 08:05',s:'sep',
+   it:[['Terno Verde Menta · tam. 10','R$ 349,90']],tot:'R$ 349,90',pg:'Cartão em 3x',en:'Envio do TikTok Shop · Ribeirão Preto/SP',ob:'Veio de um vídeo da loja no TikTok.'},
+  {id:5,n:'Fernanda A.',c:'Site',d:'Colete e calça Azul Royal · tam. 04 · retira na loja',ev:'Batizado',f:4,h:'hoje, 07:48',s:'pronto',
+   it:[['Colete e calça Azul Royal · tam. 04','R$ 199,90']],tot:'R$ 199,90',pg:'Pix pelo site',en:'Retira na loja · Paraguaçu/MG',md:'1,02 m e 17 kg, pelo Descubra o tamanho do site.',ob:'Avisar no WhatsApp quando estiver separado.'},
+  {id:6,n:'Juliana M.',c:'Shopee',d:'Suspensório e gravata borboleta',ev:null,f:null,h:'hoje, 07:20',s:'pronto',
+   it:[['Suspensório infantil · Marinho','R$ 24,99'],['Gravata borboleta · Bordô','R$ 14,99']],tot:'R$ 39,98',pg:'Shopee, aprovado',en:'Shopee Envios · Curitiba/PR'},
+  {id:7,n:'Patrícia C.',c:'Site',d:'Colete e calça Azul Bebê · tam. 04',ev:'Batizado',f:2,h:'ontem, 16:10',s:'env',
+   it:[['Colete e calça Azul Bebê · tam. 04','R$ 199,90']],tot:'R$ 199,90',pg:'Cartão à vista',en:'Sedex · Três Corações/MG',ob:'Código de rastreio enviado no WhatsApp dela.'}
 ];
+function detPed(p){
+  const li = (t, v) => v ? `<div><dt>${t}</dt><dd>${v}</dd></div>` : '';
+  return `<div class="pd-det" id="pd-det-${p.id}"><dl>${li('Itens', p.it.map(i => `<span class="pd-it">${i[0]}<b>· ${i[1]}</b></span>`).join(''))}${li('Total', p.tot)}${li('Pagamento', p.pg)}${li('Entrega', p.en)}${li('Festa', p.f == null ? '' : `${p.ev}, ${fDia(emDias(p.f))}`)}${li('Medidas', p.md)}${li('Observação', p.ob)}</dl></div>`;
+}
 const ST = { novo:['Novo','pl-azul'], sep:['Separando','pl-av'], pronto:['Pronto','pl-ok'], env:['Enviado','pl-cinza'] };
 const PROX = { novo:'sep', sep:'pronto', pronto:'env' };
 const ACAO = { novo:'Começar a separar', sep:'Marcar pronto', pronto:'Enviar' };
@@ -155,7 +166,7 @@ function vProdutos(){
   const esg = C.flatMap(p => esgotados(p).map(t => p.n + (t === 'un' ? '' : ' no ' + t)));
   return `<div class="a-tit"><div><p class="a-h">Produtos</p><p class="a-sub">${C.filter(p => p.on).length} produtos no site · ${esg.length ? 'esgotado: ' + lista(esg) : 'nenhum tamanho esgotado'}</p></div></div>
   <div class="cc" role="group" aria-label="Filtrar produtos">${Object.keys(nomes).map(k => `<button type="button" data-pf="${k}" aria-pressed="${ADM.pf === k}"><small>${nomes[k]}</small><b>${com[k].length}</b></button>`).join('')}</div>
-  <div class="pr-corpo">
+  <div class="pr-corpo ${ADM.foco ? 'foco-ed' : 'foco-lista'}">
     <div class="pr-lista">
       <div class="pr-cab" aria-hidden="true"><span></span><span>Produto</span><span class="num">Preço</span><span class="num">Estoque</span></div>
       ${l.length ? l.map(p => `<button type="button" class="pr-l" data-id="${p.id}" aria-pressed="${p.id === ADM.sel}"><img src="assets/${p.img}" alt=""><span class="pr-n"><b>${p.n}</b>${situ(p)}</span><span class="num">${brl(p.p)}</span><span class="num">${totEst(p)} pç</span></button>`).join('') : `<p class="vazio">Nenhum produto ${ADM.q ? 'com “' + esc(ADM.q) + '”' : 'neste filtro'}.</p>`}
@@ -166,12 +177,17 @@ function vProdutos(){
 
 function editor(){
   const b = catalogoAtual().find(p => p.id === ADM.sel);
-  if (!ADM.ed || ADM.ed.id !== b.id) ADM.ed = { id:b.id, pt:fBRL(b.p), dt:b.de ? fBRL(b.de) : '', on:b.on, est:Object.assign({}, b.est) };
+  if (!ADM.ed || ADM.ed.id !== b.id){ const o = (lerPainel().prod || {})[b.id] || {}, c = CATALOGO.find(x => x.id === b.id);
+    ADM.ed = { id:b.id, n:o.n || c.n, d:o.d ?? c.d, pt:fBRL(b.p), dt:b.de ? fBRL(b.de) : '', on:b.on, est:Object.assign({}, b.est) }; }
   const e = ADM.ed;
   return `<div class="ed" id="ed">
-    <div class="ed-cab"><img src="assets/${b.img}" alt=""><div><p class="ed-n">${b.n}</p><p class="ed-m">${b.c} · ${grade(b)}</p></div></div>
+    <button type="button" class="ed-volta" id="ed-volta"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Todos os produtos</button>
+    <div class="ed-cab"><img src="assets/${b.img}" alt=""><div><p class="ed-n">${b.n}</p><p class="ed-m">${b.c} · ${b.tec ? b.tec + ' · ' : ''}${b.cor} · ${grade(b)}</p></div></div>
     <div class="ed-dois">
       <div class="ed-campos">
+        <label class="fld" for="ed-n">Nome no site</label>
+        <input class="in" id="ed-n" maxlength="70" autocomplete="off" value="${esc(e.n)}" aria-describedby="ed-n-er">
+        <p class="er" id="ed-n-er" aria-live="polite"></p>
         <label class="fld" for="ed-p">Preço</label>
         <span class="cx"><i>R$</i><input id="ed-p" inputmode="decimal" autocomplete="off" value="${e.pt}" aria-describedby="ed-p-er"></span>
         <p class="er" id="ed-p-er" aria-live="polite"></p>
@@ -182,6 +198,9 @@ function editor(){
       </div>
       <div class="pv"><p class="pv-r">Como aparece no site</p><div class="pv-c" id="pv">${previa()}</div></div>
     </div>
+    <label class="fld ed-dl" for="ed-d">Descrição no site</label>
+    <textarea class="in" id="ed-d" rows="3" maxlength="400" aria-describedby="ed-d-d">${esc(e.d)}</textarea>
+    <p class="fld-d" id="ed-d-d">Aparece quando a cliente abre o produto no site.</p>
     <p class="ed-r">Estoque por tamanho<small id="ed-tot">${totEst(e)} peças</small></p>
     <div class="ed-grade">${(b.t || ['un']).map(t => `<div class="tm${e.est[t] <= 0 ? ' zero' : ''}" id="tm-${t}"><span>${t === 'un' ? 'Unidades' : t}</span><div class="stp"><button type="button" data-m="${t}" aria-label="Tirar uma peça${t === 'un' ? '' : ' do ' + t}">−</button><output id="o-${t}">${e.est[t]}</output><button type="button" data-p="${t}" aria-label="Pôr uma peça${t === 'un' ? '' : ' no ' + t}">+</button></div></div>`).join('')}</div>
     <div class="ed-ac"><span class="ed-st">${ADM.pub[b.id] ? 'Publicado às ' + ADM.pub[b.id] : ''}</span><button type="button" class="a-sec" id="ed-desf">Desfazer</button><button type="button" class="a-pri" id="ed-salvar">Salvar e publicar</button></div>
@@ -189,7 +208,7 @@ function editor(){
 }
 function previa(){
   const e = ADM.ed, p = CATALOGO.find(x => x.id === e.id), v = lerBRL(e.pt), d = lerBRL(e.dt);
-  return `<span class="pv-img"><img src="assets/${p.img}" alt="">${e.on ? '' : '<em>Fora do site</em>'}</span><b>${p.n}</b><span class="pv-pr">${d > v ? `<s>${brl(d)}</s>` : ''}${isNaN(v) ? 'sem preço' : brl(v)}</span>${p.t ? `<span class="pv-t">${p.t.map(t => `<i class="${e.est[t] <= 0 ? 'x' : ''}">${t}</i>`).join('')}</span>` : ''}`;
+  return `<span class="pv-img"><img src="assets/${p.img}" alt="">${e.on ? '' : '<em>Fora do site</em>'}</span><b>${esc(e.n) || p.n}</b><span class="pv-pr">${d > v ? `<s>${brl(d)}</s>` : ''}${isNaN(v) ? 'sem preço' : brl(v)}</span>${p.t ? `<span class="pv-t">${p.t.map(t => `<i class="${e.est[t] <= 0 ? 'x' : ''}">${t}</i>`).join('')}</span>` : ''}`;
 }
 
 function vEstoque(){
@@ -210,11 +229,11 @@ function vPedidos(){
     .sort((a, b) => (a.s === 'env') - (b.s === 'env') || (a.f ?? 99) - (b.f ?? 99));
   const perto = PED.filter(p => p.s !== 'env' && p.f != null).sort((a, b) => a.f - b.f)[0];
   const sep = PED.filter(p => p.s === 'novo' || p.s === 'sep').length;
-  return `<div class="a-tit"><div><p class="a-h">Pedidos</p><p class="a-sub">${sep} para separar${perto ? ` · festa mais perto: ${perto.ev}, pedido de ${perto.n}, em ${perto.f} dias${perto.s === 'pronto' ? ' (já está pronto)' : ''}` : ''}</p></div></div>
+  return `<div class="a-tit"><div><p class="a-h">Pedidos</p><p class="a-sub">Toque no nome para ver o pedido · ${sep} para separar${perto ? ` · festa mais perto: ${perto.ev}, pedido de ${perto.n}, em ${perto.f} dias${perto.s === 'pronto' ? ' (já está pronto)' : ''}` : ''}</p></div></div>
   <div class="cc cc5" role="group" aria-label="Filtrar pedidos">${Object.keys(nomes).map(k => `<button type="button" data-of="${k}" aria-pressed="${ADM.of === k}"><small>${nomes[k]}</small><b>${n(k)}</b></button>`).join('')}</div>
   <div class="pd">
     <div class="pd-cab" aria-hidden="true"><span>Cliente</span><span>Canal</span><span>Festa</span><span>Situação</span><span></span></div>
-    ${l.map(p => `<div class="pd-l"><span class="pd-n"><b>${p.n}</b><small>${p.d} · ${p.h}</small></span><span class="pd-c">${p.c}</span><span class="pd-f">${p.f == null ? '<small>sem data</small>' : `${p.ev}<small class="${p.f <= 5 && p.s !== 'env' ? 'perto' : ''}">${fDia(emDias(p.f))} · em ${p.f} dias</small>`}</span><span><span class="pl ${ST[p.s][1]}">${ST[p.s][0]}</span></span><span class="pd-a">${p.s === 'env' ? '<small>Concluído</small>' : `<button type="button" class="a-sec" data-id="${p.id}">${ACAO[p.s]}</button>`}</span></div>`).join('') || `<p class="vazio">Nenhum pedido ${ADM.q ? 'com “' + esc(ADM.q) + '”' : 'neste filtro'}.</p>`}
+    ${l.map(p => `<div class="pd-l${ADM.abre === p.id ? ' aberto' : ''}"><button type="button" class="pd-n" data-abre="${p.id}" aria-expanded="${ADM.abre === p.id}" aria-controls="pd-det-${p.id}"><b>${p.n}<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m5 6.5 3 3 3-3"/></svg></b><small>${p.d} · ${p.h}</small></button><span class="pd-c">${p.c}</span><span class="pd-f">${p.f == null ? '<small>sem data</small>' : `${p.ev}<small class="${p.f <= 5 && p.s !== 'env' ? 'perto' : ''}">${fDia(emDias(p.f))} · em ${p.f} dias</small>`}</span><span><span class="pl ${ST[p.s][1]}">${ST[p.s][0]}</span></span><span class="pd-a">${p.s === 'env' ? '<small>Concluído</small>' : `<button type="button" class="a-sec" data-id="${p.id}">${ACAO[p.s]}</button>`}</span></div>${ADM.abre === p.id ? detPed(p) : ''}`).join('') || `<p class="vazio">Nenhum pedido ${ADM.q ? 'com “' + esc(ADM.q) + '”' : 'neste filtro'}.</p>`}
   </div>`;
 }
 
@@ -241,8 +260,12 @@ function pvTopo(){ const s = ADM.sw, f = FOTOS_TOPO.find(x => x[0] === s.foto) |
 const LIGAR = {
   produtos(){
     document.querySelectorAll('[data-pf]').forEach(b => b.onclick = () => { ADM.pf = b.dataset.pf; desenharAdm(); });
-    document.querySelectorAll('.pr-l').forEach(b => b.onclick = () => { ADM.sel = +b.dataset.id; ADM.ed = null; desenharAdm(); if ($('adm').clientWidth < 860) $('ed').scrollIntoView({ block:'start', behavior:'smooth' }); });
+    const estreito = () => $('adm').clientWidth <= 860;
+    document.querySelectorAll('.pr-l').forEach(b => b.onclick = () => { ADM.sel = +b.dataset.id; ADM.ed = null; ADM.foco = true; desenharAdm(); if (estreito()){ $('adm').scrollIntoView({ block:'start', behavior:'smooth' }); $('ed-volta').focus({ preventScroll:true }); } });
+    $('ed-volta').onclick = () => { ADM.foco = false; desenharAdm(); const l = document.querySelector(`.pr-l[data-id="${ADM.sel}"]`); if (l){ l.focus({ preventScroll:true }); l.scrollIntoView({ block:'center', behavior:'smooth' }); } };
     const e = ADM.ed, pv = () => $('pv').innerHTML = previa();
+    $('ed-n').oninput = ev => { e.n = ev.target.value; $('ed-n-er').textContent = e.n.trim() ? '' : 'O produto precisa de um nome.'; pv(); };
+    $('ed-d').oninput = ev => { e.d = ev.target.value; };
     $('ed-p').oninput = ev => { e.pt = ev.target.value; const v = lerBRL(e.pt); $('ed-p-er').textContent = isNaN(v) || v <= 0 ? 'Escreva o preço com vírgula, como 329,90.' : ''; pv(); };
     $('ed-de').oninput = ev => { e.dt = ev.target.value; pv(); };
     $('ed-on').onclick = ev => { e.on = !e.on; ev.currentTarget.setAttribute('aria-checked', e.on); pv(); };
@@ -251,17 +274,19 @@ const LIGAR = {
     document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => passo(b.dataset.p, 1));
     $('ed-desf').onclick = () => { ADM.ed = null; desenharAdm(); };
     $('ed-salvar').onclick = () => {
-      const v = lerBRL(e.pt), d = lerBRL(e.dt), p = CATALOGO.find(x => x.id === e.id);
+      const v = lerBRL(e.pt), d = lerBRL(e.dt);
+      if (!e.n.trim()){ $('ed-n-er').textContent = 'O produto precisa de um nome.'; $('ed-n').focus(); return; }
       if (isNaN(v) || v <= 0){ $('ed-p-er').textContent = 'Escreva o preço com vírgula, como 329,90.'; $('ed-p').focus(); return; }
-      const D = lerPainel(); D.prod = D.prod || {}; D.prod[e.id] = { p:v, de:d > v ? d : null, on:e.on, est:e.est };
+      const D = lerPainel(); D.prod = D.prod || {}; D.prod[e.id] = { n:e.n.trim(), d:e.d.trim(), p:v, de:d > v ? d : null, on:e.on, est:e.est };
       if (!gravarPainel(D)){ toast('Não deu para salvar', 'Este navegador não deixa gravar. Tente em outra aba normal.'); return; }
       ADM.pub[e.id] = hora(); ADM.ed = null; desenharAdm();
-      toast('Publicado no site', `${p.n}: ${brl(v)}${e.on ? '' : ', fora do site'}. Abra o site novo e veja.`);
+      toast('Publicado no site', `${esc(e.n.trim())}: ${brl(v)}${e.on ? '' : ', fora do site'}. Abra o site novo e veja.`);
     };
   },
-  estoque(){ document.querySelectorAll('.es th button').forEach(b => b.onclick = () => { ADM.v = 'produtos'; ADM.pf = 'todos'; ADM.sel = +b.dataset.id; ADM.ed = null; desenharAdm(); }); },
+  estoque(){ document.querySelectorAll('.es th button').forEach(b => b.onclick = () => { ADM.v = 'produtos'; ADM.pf = 'todos'; ADM.sel = +b.dataset.id; ADM.ed = null; ADM.foco = true; desenharAdm(); }); },
   pedidos(){
     document.querySelectorAll('[data-of]').forEach(b => b.onclick = () => { ADM.of = b.dataset.of; desenharAdm(); });
+    document.querySelectorAll('[data-abre]').forEach(b => b.onclick = () => { const id = +b.dataset.abre; ADM.abre = ADM.abre === id ? null : id; desenharAdm(); const n = document.querySelector(`[data-abre="${id}"]`); if (n) n.focus(); });
     document.querySelectorAll('.pd-a button').forEach(b => b.onclick = () => {
       const p = PED.find(x => x.id === +b.dataset.id); p.s = PROX[p.s]; desenharAdm();
       if (p.s === 'sep') toast('Vídeo do processo aberto', p.c === 'Atacado' ? 'Montar pedido de atacado: 5 passos, 6 minutos.' : 'Separar e passar o terno: 5 passos, 6 minutos.');

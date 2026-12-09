@@ -19,9 +19,10 @@ function atual(){let tot=0,n=0;const l=sac.filter(x=>x.q>0);
  $('tot').textContent=brl(tot);$('cont').textContent=n;
  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{sac[+b.dataset.m].q--;atual();});document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{sac[+b.dataset.p].q++;atual();});}
 function ver(id){const p=P.find(x=>x.id===id);let tam=p.t&&sugerido&&p.t.includes(sugerido)&&p.est[sugerido]>0?sugerido:null;
- $('pp').innerHTML=`<img src="../assets/${p.img}" alt=""><h4>${p.n}</h4><div class="pr">${p.de?`<s>${brl(p.de)}</s>`:''}${brl(p.p)}</div><p>${p.m}</p>`+
+ $('pp').innerHTML=`<img src="../assets/${p.img}" alt=""><h4>${p.n}</h4><div class="pr">${p.de?`<s>${brl(p.de)}</s>`:''}${brl(p.p)}</div><p>${p.d}</p>`+
  (p.t?`<div class="rotulo"><span>Tamanho</span><button id="pp-tam">Descubra o tamanho</button></div><div class="tams" id="tams">${p.t.map(t=>p.est[t]>0?`<button data-t="${t}" class="${t===tam?'on':''} ${t===sugerido?'sug':''}">${t}</button>`:`<button class="esg" disabled title="Esgotado" aria-label="${t}, esgotado">${t}</button>`).join('')}</div>${sugerido?`<p style="font-size:13px;margin:8px 0 0">Tamanho sugerido para a sua criança: <b>${sugerido}</b></p>`:''}`:'')+
  `<div class="rotulo"><span>Data do evento</span></div><div class="evento"><input type="date" id="pp-data"></div><div class="prazo" id="pp-prazo"></div>`+
+ `<div class="rotulo"><span>Detalhes</span></div><dl class="ficha">${PECAS[p.c]?`<div><dt>Peças</dt><dd>${PECAS[p.c]}</dd></div>`:''}${p.tec?`<div><dt>Tecido</dt><dd>${p.tec}</dd></div>`:''}<div><dt>Cor</dt><dd>${p.cor}</dd></div><div><dt>Tamanhos</dt><dd>${p.t?p.t[0]+' ao '+p.t[p.t.length-1]:'Infantil, tamanho único'}</dd></div><div><dt>Ocasião</dt><dd>${p.oc}</dd></div><div><dt>Marca</dt><dd>Social Kids</dd></div></dl>`+
  `<ul><li>Envio para todo o Brasil ou retirada em Paraguaçu/MG</li><li>Dúvida de tamanho? Fale com uma vendedora no WhatsApp</li></ul><button class="fin" id="pp-add">Colocar na sacola</button>`;
  document.querySelectorAll('#tams button[data-t]').forEach(b=>b.onclick=()=>{tam=b.dataset.t;document.querySelectorAll('#tams button').forEach(x=>x.classList.toggle('on',x===b));});
  if($('pp-tam'))$('pp-tam').onclick=()=>abrir('gav-tam');
