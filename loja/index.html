@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Kids · ternos infantis</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#093D64;--azul-esc:#062A46;--vivo:#1867B2;--celeste:#5FB9DE;--cel-cl:#E3F0FB;--tinta:#0B2540;--cinza:#52627A;--linha:#DCE6F0;--fundo:#F3F7FB;--am:#F6C863;--vm:#E5352C;--vd:#1EA45A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',system-ui,sans-serif;color:var(--tinta);background:#fff;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit}
+button{cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.demo{background:var(--azul-esc);color:#fff;text-align:center;font-size:12px;padding:7px 12px}
+.demo b{color:var(--celeste)}
+.faixa{background:var(--azul);color:#fff;text-align:center;font-size:12.5px;font-weight:500;padding:7px 12px;letter-spacing:.06em}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+header .wrap{display:flex;align-items:center;gap:14px;height:68px}
+.logo img{height:50px;width:auto}
+.busca{flex:1;display:none}
+.busca input{width:100%;max-width:420px;border:1px solid var(--linha);background:var(--fundo);border-radius:999px;padding:10px 16px;font-size:15px}
+@media(min-width:800px){.busca{display:block}}
+.tam-btn{display:none;font-weight:600;font-size:14px;color:var(--vivo);padding:9px 12px}
+@media(min-width:640px){.tam-btn{display:block}}
+.sac-btn{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:9px 14px;border-radius:999px;border:1px solid var(--linha)}
+.sac-btn i{font-style:normal;background:var(--azul);color:#fff;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;font-size:11.5px;padding:0 6px}
+.hero{background:linear-gradient(180deg,var(--fundo),#fff);overflow:hidden}
+.hero .wrap{display:grid;gap:10px;align-items:center;padding-top:26px}
+@media(min-width:800px){.hero .wrap{grid-template-columns:1fr 1fr;padding-top:0}}
+.hero .txt{padding:10px 0 20px}
+.rot{font-weight:700;color:var(--vivo);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase}
+.hero h1{font-family:'Marcellus',serif;font-weight:400;font-size:clamp(38px,6.6vw,64px);line-height:1.04;margin:10px 0 14px}
+.hero h1 em{color:var(--vivo);font-style:normal}
+.hero p{color:var(--cinza);max-width:440px}
+.hero .bts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.hero .bt{display:inline-flex;background:var(--azul);color:#fff;font-weight:600;padding:13px 24px;border-radius:999px;box-shadow:0 10px 24px rgba(9,37,64,.2)}
+.hero .bt2{display:inline-flex;background:#fff;border:1.5px solid var(--linha);font-weight:600;padding:12px 22px;border-radius:999px}
+.hero .foto{height:380px}
+.hero .foto img{height:100%;width:100%;object-fit:cover;object-position:center 30%;border-radius:200px 200px 0 0}
+@media(min-width:800px){.hero .foto{height:520px}}
+.selos{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--linha);border-block:1px solid var(--linha)}
+@media(min-width:800px){.selos{grid-template-columns:repeat(4,1fr)}}
+.selos div{background:#fff;padding:14px 16px;font-size:13px;color:var(--cinza)}
+.selos b{display:block;color:var(--tinta);font-size:14px;font-weight:600}
+.tam-faixa{background:var(--azul);color:#fff}
+.tam-faixa .wrap{display:grid;gap:16px;align-items:center;padding-top:26px;padding-bottom:26px}
+@media(min-width:800px){.tam-faixa .wrap{grid-template-columns:1fr auto}}
+.tam-faixa h2{font-family:'Marcellus',serif;font-weight:400;font-size:clamp(26px,4vw,36px);line-height:1.1}
+.tam-faixa p{color:#C9DCEE;margin-top:6px;max-width:620px}
+.tam-faixa button{background:#fff;color:var(--azul);font-weight:700;padding:14px 24px;border-radius:999px;font-size:15px}
+.sec{padding:40px 0}
+.sec h2{font-family:'Marcellus',serif;font-weight:400;font-size:clamp(30px,5vw,42px);line-height:1.08}
+.sec h2 em{color:var(--vivo);font-style:normal}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
+.cats button{flex:none;border:1px solid var(--linha);border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:500;background:#fff}
+.cats button.on{background:var(--azul);color:#fff;border-color:var(--azul)}
+.grade{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+@media(min-width:800px){.grade{grid-template-columns:repeat(4,1fr);gap:20px}}
+.prod .im{aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--fundo);position:relative;display:block;width:100%}
+.prod .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.prod:hover .im img{transform:scale(1.04)}
+.prod .tg{position:absolute;top:10px;left:10px;background:#fff;color:var(--azul);font-size:11px;font-weight:600;border-radius:999px;padding:3px 9px}
+.prod .mc{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza);margin-top:10px;font-weight:600}
+.prod h3{font-size:14.5px;font-weight:500;line-height:1.3}
+.prod .pr{font-weight:600;font-size:16px;margin-top:3px}
+.prod .pr s{font-weight:400;color:var(--cinza);font-size:12.5px;margin-right:4px}
+.prod .pr small{font-weight:400;color:var(--cinza);font-size:12px;display:block}
+.prod .add{margin-top:8px;width:100%;border:1px solid var(--azul);border-radius:999px;padding:9px;font-weight:600;font-size:13px;color:var(--azul)}
+.prod .add:hover{background:var(--azul);color:#fff}
+.lojista{background:var(--fundo);border-block:1px solid var(--linha)}
+.lojista .wrap{display:grid;gap:18px;align-items:center;padding-top:30px;padding-bottom:30px}
+@media(min-width:800px){.lojista .wrap{grid-template-columns:1fr auto}}
+.lojista h2{font-family:'Marcellus',serif;font-weight:400;font-size:30px;line-height:1.1}
+.lojista p{color:var(--cinza);margin-top:6px;max-width:640px}
+.lojista button{background:var(--azul);color:#fff;font-weight:600;padding:13px 22px;border-radius:999px}
+.sobre .wrap{display:grid;gap:24px;align-items:center}
+@media(min-width:800px){.sobre .wrap{grid-template-columns:.8fr 1.2fr}}
+.sobre img{border-radius:22px;aspect-ratio:4/5;object-fit:cover;width:100%;max-height:460px}
+.sobre q{font-family:'Marcellus',serif;font-size:30px;line-height:1.15;display:block;margin:12px 0;quotes:"\201C" "\201D"}
+.sobre p{color:var(--cinza)}
+.kids{display:flex;height:5px;border-radius:3px;overflow:hidden;width:110px;margin-top:16px}
+.kids i{flex:1}.kids i:nth-child(1){background:var(--am)}.kids i:nth-child(2){background:var(--celeste)}.kids i:nth-child(3){background:var(--vm)}.kids i:nth-child(4){background:var(--vd)}
+footer{background:var(--azul-esc);color:#D5E3F0;padding:34px 0;font-size:13.5px}
+footer .wrap{display:grid;gap:18px}
+@media(min-width:800px){footer .wrap{grid-template-columns:repeat(3,1fr)}}
+footer b{color:#fff;display:block;margin-bottom:4px;font-weight:600}
+.veu{position:fixed;inset:0;background:rgba(6,42,70,.5);opacity:0;visibility:hidden;transition:.3s;z-index:40}
+.veu.on{opacity:1;visibility:visible}
+.gav{position:fixed;top:0;right:0;height:100%;width:min(430px,100%);background:#fff;z-index:50;transform:translateX(100%);transition:transform .35s;display:flex;flex-direction:column}
+.gav.on{transform:none}
+.gav .cab{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--linha)}
+.gav .cab h3{font-family:'Marcellus',serif;font-weight:400;font-size:24px}
+.gav .x{font-size:26px;line-height:1;padding:4px 8px}
+.gav .corpo{flex:1;overflow:auto;padding:16px 18px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--linha);font-size:13.5px}
+.item img{width:64px;height:80px;object-fit:cover;border-radius:10px}
+.item small{color:var(--cinza)}
+.item .q{display:flex;align-items:center;gap:6px;margin-top:6px}
+.item .q button{width:24px;height:24px;border:1px solid var(--linha);border-radius:50%;font-weight:700}
+.gav .pe{padding:16px 18px;border-top:1px solid var(--linha)}
+.tot{display:flex;justify-content:space-between;font-weight:600;font-size:17px;margin-bottom:12px}
+.pag{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.pag span{font-size:12px;border:1px solid var(--linha);border-radius:8px;padding:4px 9px;color:var(--cinza)}
+.fin{width:100%;background:var(--azul);color:#fff;font-weight:600;border-radius:999px;padding:14px;font-size:15px}
+.vazio{color:var(--cinza);text-align:center;padding:40px 0}
+.pp img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
+.pp h4{font-family:'Marcellus',serif;font-weight:400;font-size:26px;line-height:1.1;margin:14px 0 4px}
+.pp .pr{font-size:20px;font-weight:600}
+.pp .pr s{font-size:14px;color:var(--cinza);font-weight:400;margin-right:6px}
+.pp p{color:var(--cinza);margin:10px 0}
+.pp .rotulo{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:14px 0 8px;display:flex;justify-content:space-between;align-items:center}
+.pp .rotulo button{font-size:13px;letter-spacing:0;text-transform:none;color:var(--vivo);font-weight:600}
+.tams{display:flex;flex-wrap:wrap;gap:6px}
+.tams button{min-width:46px;border:1.5px solid var(--linha);border-radius:10px;padding:8px 0;font-weight:600}
+.tams button.on{border-color:var(--azul);background:var(--azul);color:#fff}
+.tams button.sug{border-color:var(--vivo)}
+.evento{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.evento input{border:1.5px solid var(--linha);border-radius:10px;padding:8px 10px;font-size:14px}
+.prazo{font-size:13.5px;margin-top:8px;border-radius:10px;padding:8px 12px;display:none}
+.prazo.ok{display:block;background:#E6F6EC;color:#146C38}
+.prazo.ap{display:block;background:#FFF4E5;color:#8A5000}
+.pp ul{list-style:none;font-size:13.5px;color:var(--cinza);display:grid;gap:4px;margin:14px 0}
+.campo{display:grid;gap:4px;margin-bottom:12px}
+.campo label{font-weight:600;font-size:14px}
+.campo input{border:1.5px solid var(--linha);border-radius:12px;padding:11px 12px;font-size:16px}
+.res{background:var(--cel-cl);border-radius:16px;padding:16px;margin-top:6px;display:none}
+.res.on{display:block}
+.res b{font-family:'Marcellus',serif;font-weight:400;font-size:42px;line-height:1;display:block;color:var(--azul)}
+.res p{margin:6px 0 0;color:var(--cinza);font-size:14px}
+.nota{font-size:12.5px;color:var(--cinza);margin-top:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,150%);opacity:0;visibility:hidden;background:var(--tinta);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;z-index:60;transition:transform .3s;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+</style>
+</head>
+<body>
+<div class="demo">Demonstração Intensolve · fotos, produtos e preços do site da Social Kids · <b>compra simulada</b></div>
+<div class="faixa">Ternos infantis do 02 ao 16 · Enviamos para todo o Brasil</div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#"><img src="../assets/logo-escura.png" alt="Social Kids"></a>
+    <div class="busca"><input id="q" placeholder="Buscar terno, colete, gravata..."></div>
+    <button class="tam-btn" data-tam>Descubra o tamanho</button>
+    <button class="sac-btn" id="abrir-sac">Sacola <i id="cont">0</i></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="txt">
+      <span class="rot">Pajens · formaturas · eventos</span>
+      <h1>Elegância <em>não tem idade.</em></h1>
+      <p>Ternos infantis feitos pela Social Kids em Paraguaçu/MG, do tamanho 02 ao 16. Escolha o modelo, descubra o tamanho e receba antes da festa.</p>
+      <div class="bts"><a class="bt" href="#produtos">Ver os ternos</a><button class="bt2" data-tam>Descubra o tamanho</button></div>
+      <div class="kids"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="foto"><img src="../assets/pai-ajusta.jpg" alt="Pai ajudando o filho a vestir o paletó"></div>
+  </div>
+</section>
+<div class="selos">
+  <div><b>Envio para todo o Brasil</b>embalado na sacola da marca</div>
+  <div><b>Pix, cartão ou boleto</b>no próprio site</div>
+  <div><b>Tamanho certo</b>pela altura e pelo peso</div>
+  <div><b>Dúvida?</b>WhatsApp (35) 98459-8989</div>
+</div>
+
+<section class="tam-faixa">
+  <div class="wrap">
+    <div><h2>Idade não define a numeração.</h2><p>Cada criança tem um biotipo. Informe a altura e o peso e a loja sugere o tamanho na hora, do jeito que as vendedoras fazem no WhatsApp.</p></div>
+    <button data-tam>Descobrir o tamanho</button>
+  </div>
+</section>
+
+<section class="sec" id="produtos">
+  <div class="wrap">
+    <h2>Ternos para <em>cada momento</em></h2>
+    <div class="cats" id="cats"></div>
+    <div class="grade" id="grade"></div>
+  </div>
+</section>
+
+<section class="lojista">
+  <div class="wrap">
+    <div><span class="rot">Atacado</span><h2>Quer revender a Social Kids?</h2><p>Cadastre a sua loja, veja os preços de atacado e monte o pedido por grade de tamanhos, sem esperar atendimento.</p></div>
+    <button id="btn-lojista">Sou lojista</button>
+  </div>
+</section>
+
+<section class="sec sobre">
+  <div class="wrap">
+    <img src="../assets/loja-letreiro.jpg" alt="Loja da Social Kids em Paraguaçu" style="object-position:50% 20%">
+    <div>
+      <span class="rot">Sobre a Social Kids</span>
+      <q>Moda infantil com propósito.</q>
+      <p>Uma loja de família em Paraguaçu/MG. Cada terno é pensado para a criança se sentir bem e aproveitar o dia: casamento, batizado, formatura ou a foto de Natal com o pai. Varejo e atacado, com envio para todo o Brasil.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>Social Kids</b>Av. Dr. Domingos Condé, 82, Parque dos Pinheiros<br>Paraguaçu/MG</div>
+    <div><b>Atendimento</b>WhatsApp (35) 98459-8989<br>instagram.com/socialkids_oficial</div>
+    <div><b>Loja demonstrativa</b>Montada pela Intensolve. Compra, frete e tabela de tamanhos são simulação.</div>
+  </div>
+</footer>
+
+<div class="veu" id="veu"></div>
+<aside class="gav" id="gav-sac"><div class="cab"><h3>Sua sacola</h3><button class="x" data-fechar>×</button></div><div class="corpo" id="itens"></div><div class="pe"><div class="tot"><span>Total</span><span id="tot">R$ 0,00</span></div><div class="pag"><span>Pix</span><span>Cartão</span><span>Boleto</span><span>Frete pelo CEP</span></div><button class="fin" id="fin">Finalizar pedido</button></div></aside>
+<aside class="gav" id="gav-prod"><div class="cab"><h3>Detalhes</h3><button class="x" data-fechar>×</button></div><div class="corpo pp" id="pp"></div></aside>
+<aside class="gav" id="gav-tam"><div class="cab"><h3>Descubra o tamanho</h3><button class="x" data-fechar>×</button></div><div class="corpo">
+  <p style="color:var(--cinza);margin-bottom:16px">Altura e peso dizem mais do que a idade. Preencha e veja o tamanho sugerido.</p>
+  <div class="campo"><label for="t-alt">Altura da criança (cm)</label><input id="t-alt" type="number" inputmode="numeric" min="70" max="190" placeholder="Ex.: 128"></div>
+  <div class="campo"><label for="t-peso">Peso (kg)</label><input id="t-peso" type="number" inputmode="numeric" min="8" max="90" placeholder="Ex.: 27"></div>
+  <div class="campo"><label for="t-idade">Idade (anos)</label><input id="t-idade" type="number" inputmode="numeric" min="1" max="17" placeholder="Ex.: 8"></div>
+  <button class="fin" id="t-calc">Ver o tamanho</button>
+  <div class="res" id="t-res"></div>
+  <p class="nota">Tabela de exemplo para a demonstração. Na loja real, a tabela vem das medidas dos ternos da Social Kids.</p>
+</div></aside>
+<div class="toast" id="toast"></div>
+<script src="loja.js"></script>
+</body>
+</html>
