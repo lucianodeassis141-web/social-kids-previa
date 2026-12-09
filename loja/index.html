@@ -20,10 +20,10 @@ a{color:inherit;text-decoration:none}
 button,input{font-family:inherit}
 button{cursor:pointer;border:0;background:none;color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-.demo{background:var(--azul-esc);color:#fff;text-align:center;font-size:12px;padding:7px 12px}
+.demo{background:var(--azul-esc);color:#fff;text-align:center;font-size:13px;padding:7px 12px}
 .demo b{color:var(--celeste)}
-.faixa{background:var(--azul);color:#fff;text-align:center;font-size:12.5px;font-weight:500;padding:7px 12px}
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.faixa{background:var(--azul);color:#fff;text-align:center;font-size:13px;font-weight:500;padding:7px 12px}
+header{position:sticky;top:0;z-index:20;background:#fff}
 header .wrap{display:flex;align-items:center;gap:14px;height:68px}
 .logo img{height:50px;width:auto}
 .busca{flex:1;display:none}
@@ -32,24 +32,40 @@ header .wrap{display:flex;align-items:center;gap:14px;height:68px}
 .tam-btn{display:none;font-weight:600;font-size:14px;color:var(--vivo);padding:9px 12px}
 @media(min-width:640px){.tam-btn{display:block}}
 .sac-btn{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:9px 14px;border-radius:999px;border:1px solid var(--linha)}
-.sac-btn i{font-style:normal;background:var(--azul);color:#fff;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;font-size:11.5px;padding:0 6px}
-.hero{background:linear-gradient(180deg,var(--fundo),#fff);overflow:hidden}
-.hero .wrap{display:grid;gap:10px;align-items:center;padding-top:26px}
-@media(min-width:800px){.hero .wrap{grid-template-columns:1fr 1fr;padding-top:0}}
-.hero .txt{padding:10px 0 20px}
-.rot{font-weight:700;color:var(--vivo);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase}
-.hero h1{font-family:'Marcellus',serif;font-weight:400;font-size:clamp(38px,6.6vw,64px);line-height:1.04;margin:10px 0 14px}
-.hero h1 em{color:var(--vivo);font-style:normal}
-.hero p{color:var(--cinza);max-width:440px}
-.hero .bts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.hero .bt{display:inline-flex;background:var(--azul);color:#fff;font-weight:600;padding:13px 24px;border-radius:999px;box-shadow:0 10px 24px rgba(9,37,64,.2)}
-.hero .bt2{display:inline-flex;background:#fff;border:1.5px solid var(--linha);font-weight:600;padding:12px 22px;border-radius:999px}
-.hero .foto{height:380px}
-.hero .foto img{height:100%;width:100%;object-fit:cover;object-position:center 30%;border-radius:200px 200px 0 0}
-@media(min-width:800px){.hero .foto{height:520px}}
-.selos{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--linha);border-block:1px solid var(--linha)}
+.sac-btn i{font-style:normal;background:var(--azul);color:#fff;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+.hero{background:var(--azul);color:#fff;display:grid;grid-template-columns:1fr;overflow:hidden}
+.hero .foto{height:58svh;min-height:340px;order:-1}
+.hero .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;animation:hzoom 1.6s cubic-bezier(.16,1,.3,1) both}
+.hero .txt{padding:32px 16px 40px}
+.hero h1{font-family:'Marcellus',serif;font-weight:400;font-size:clamp(46px,12vw,84px);line-height:.98;letter-spacing:-.02em;animation:hsobe 1s cubic-bezier(.16,1,.3,1) both}
+.hero p{color:#C9DCEE;font-size:18px;max-width:34ch;margin-top:20px;animation:hsobe 1s .12s cubic-bezier(.16,1,.3,1) both}
+.achar{margin-top:28px;background:#fff;color:var(--tinta);border-radius:20px;padding:18px;max-width:520px;animation:hsobe 1s .24s cubic-bezier(.16,1,.3,1) both}
+.achar b{display:block;font-family:'Marcellus',serif;font-weight:400;font-size:26px;line-height:1.1}
+.achar small{display:block;color:var(--cinza);font-size:14px;margin-top:2px}
+.achar-campos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.achar label{font-size:14px;font-weight:600;color:var(--cinza)}
+.achar input{display:block;width:100%;margin-top:4px;border:1.5px solid var(--linha);border-radius:12px;padding:12px;font-size:17px;background:var(--fundo)}
+.achar input:focus{outline:2px solid var(--vivo);outline-offset:1px}
+.achar button{grid-column:1/-1;background:var(--azul);color:#fff;font-weight:600;font-size:16px;border-radius:999px;padding:14px 20px;transition:transform .2s,background-color .2s}
+.achar button:hover{background:var(--vivo)}
+.achar button:active{transform:scale(.97)}
+.achar-res:empty{display:none}
+.achar-res{margin-top:14px;display:flex;align-items:center;gap:14px;background:var(--cel-cl);border-radius:14px;padding:12px 14px}
+.achar-res .n{font-family:'Marcellus',serif;font-size:44px;line-height:1;color:var(--azul)}
+.achar-res p{color:var(--tinta);font-size:14.5px;margin:0;max-width:none;animation:none}
+.achar-res a{color:var(--vivo);font-weight:600}
+@keyframes hsobe{from{opacity:0;transform:translateY(24px)}}
+@keyframes hzoom{from{transform:scale(1.08)}}
+@media(min-width:800px){
+  .hero{grid-template-columns:1.15fr .85fr;min-height:calc(100svh - 120px)}
+  .hero h1{font-size:clamp(44px,5.6vw,84px)}
+  .hero .foto{order:0;height:auto;min-height:100%}
+  .hero .txt{align-self:center;padding:56px 48px 56px max(16px,calc((100vw - 1180px)/2 + 16px))}
+}
+@media(prefers-reduced-motion:reduce){.hero *{animation:none!important}}
+.selos{display:grid;grid-template-columns:repeat(2,1fr);gap:0;background:var(--fundo)}
 @media(min-width:800px){.selos{grid-template-columns:repeat(4,1fr)}}
-.selos div{background:#fff;padding:14px 16px;font-size:13px;color:var(--cinza)}
+.selos div{background:transparent;padding:14px 16px;font-size:13px;color:var(--cinza)}
 .selos b{display:block;color:var(--tinta);font-size:14px;font-weight:600}
 .tam-faixa{background:var(--azul);color:#fff}
 .tam-faixa .wrap{display:grid;gap:16px;align-items:center;padding-top:26px;padding-bottom:26px}
@@ -68,15 +84,15 @@ header .wrap{display:flex;align-items:center;gap:14px;height:68px}
 .prod .im{aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--fundo);position:relative;display:block;width:100%}
 .prod .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .prod:hover .im img{transform:scale(1.04)}
-.prod .tg{position:absolute;top:10px;left:10px;background:#fff;color:var(--azul);font-size:11px;font-weight:600;border-radius:999px;padding:3px 9px}
-.prod .mc{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza);margin-top:10px;font-weight:600}
+.prod .tg{position:absolute;top:10px;left:10px;background:#fff;color:var(--azul);font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px}
+.prod .mc{font-size:13px;color:var(--cinza);margin-top:10px}
 .prod h3{font-size:14.5px;font-weight:500;line-height:1.3}
 .prod .pr{font-weight:600;font-size:16px;margin-top:3px}
-.prod .pr s{font-weight:400;color:var(--cinza);font-size:12.5px;margin-right:4px}
-.prod .pr small{font-weight:400;color:var(--cinza);font-size:12px;display:block}
+.prod .pr s{font-weight:400;color:var(--cinza);font-size:13px;margin-right:4px}
+.prod .pr small{font-weight:400;color:var(--cinza);font-size:13px;display:block}
 .prod .add{margin-top:8px;width:100%;border:1px solid var(--azul);border-radius:999px;padding:9px;font-weight:600;font-size:13px;color:var(--azul)}
 .prod .add:hover{background:var(--azul);color:#fff}
-.lojista{background:var(--fundo);border-block:1px solid var(--linha)}
+.lojista{background:var(--cel-cl)}
 .lojista .wrap{display:grid;gap:18px;align-items:center;padding-top:30px;padding-bottom:30px}
 @media(min-width:800px){.lojista .wrap{grid-template-columns:1fr auto}}
 .lojista h2{font-family:'Marcellus',serif;font-weight:400;font-size:30px;line-height:1.1}
@@ -85,7 +101,7 @@ header .wrap{display:flex;align-items:center;gap:14px;height:68px}
 .sobre .wrap{display:grid;gap:24px;align-items:center}
 @media(min-width:800px){.sobre .wrap{grid-template-columns:.8fr 1.2fr}}
 .sobre img{border-radius:22px;aspect-ratio:4/5;object-fit:cover;width:100%;max-height:460px}
-.sobre q{font-family:'Marcellus',serif;font-size:30px;line-height:1.15;display:block;margin:12px 0;quotes:"\201C" "\201D"}
+.sobre h2{margin:0 0 14px}
 .sobre p{color:var(--cinza)}
 .kids{display:flex;height:5px;border-radius:3px;overflow:hidden;width:110px;margin-top:16px}
 .kids i{flex:1}.kids i:nth-child(1){background:var(--am)}.kids i:nth-child(2){background:var(--celeste)}.kids i:nth-child(3){background:var(--vm)}.kids i:nth-child(4){background:var(--vd)}
@@ -109,7 +125,7 @@ footer b{color:#fff;display:block;margin-bottom:4px;font-weight:600}
 .gav .pe{padding:16px 18px;border-top:1px solid var(--linha)}
 .tot{display:flex;justify-content:space-between;font-weight:600;font-size:17px;margin-bottom:12px}
 .pag{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.pag span{font-size:12px;border:1px solid var(--linha);border-radius:8px;padding:4px 9px;color:var(--cinza)}
+.pag span{font-size:13px;border:1px solid var(--linha);border-radius:8px;padding:4px 9px;color:var(--cinza)}
 .fin{width:100%;background:var(--azul);color:#fff;font-weight:600;border-radius:999px;padding:14px;font-size:15px}
 .vazio{color:var(--cinza);text-align:center;padding:40px 0}
 .pp img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
@@ -117,7 +133,7 @@ footer b{color:#fff;display:block;margin-bottom:4px;font-weight:600}
 .pp .pr{font-size:20px;font-weight:600}
 .pp .pr s{font-size:14px;color:var(--cinza);font-weight:400;margin-right:6px}
 .pp p{color:var(--cinza);margin:10px 0}
-.pp .rotulo{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:14px 0 8px;display:flex;justify-content:space-between;align-items:center}
+.pp .rotulo{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:14px 0 8px;display:flex;justify-content:space-between;align-items:center}
 .pp .rotulo button{font-size:13px;letter-spacing:0;text-transform:none;color:var(--vivo);font-weight:600}
 .tams{display:flex;flex-wrap:wrap;gap:6px}
 .tams button{min-width:46px;border:1.5px solid var(--linha);border-radius:10px;padding:8px 0;font-weight:600}
@@ -136,7 +152,7 @@ footer b{color:#fff;display:block;margin-bottom:4px;font-weight:600}
 .res.on{display:block}
 .res b{font-family:'Marcellus',serif;font-weight:400;font-size:42px;line-height:1;display:block;color:var(--azul)}
 .res p{margin:6px 0 0;color:var(--cinza);font-size:14px}
-.nota{font-size:12.5px;color:var(--cinza);margin-top:12px}
+.nota{font-size:13px;color:var(--cinza);margin-top:12px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,150%);opacity:0;visibility:hidden;background:var(--tinta);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;z-index:60;transition:transform .3s;max-width:calc(100% - 32px)}
 .toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
 </style>
@@ -154,16 +170,21 @@ footer b{color:#fff;display:block;margin-bottom:4px;font-weight:600}
 </header>
 
 <section class="hero">
-  <div class="wrap">
-    <div class="txt">
-
-      <h1>Elegância <em>não tem idade.</em></h1>
-      <p>Ternos infantis feitos pela Social Kids em Paraguaçu/MG, do tamanho 02 ao 16. Escolha o modelo, descubra o tamanho e receba antes da festa.</p>
-      <div class="bts"><a class="bt" href="#produtos">Ver os ternos</a><button class="bt2" data-tam>Descubra o tamanho</button></div>
-      <div class="kids"><i></i><i></i><i></i><i></i></div>
-    </div>
-    <div class="foto"><img src="../assets/pai-ajusta.jpg" alt="Pai ajudando o filho a vestir o paletó"></div>
+  <div class="txt">
+    <h1>Elegância não tem idade.</h1>
+    <p>Ternos infantis do 02 ao 16, feitos pela Social Kids em Paraguaçu/MG. Ache o tamanho agora e receba antes da festa.</p>
+    <form class="achar" id="achar">
+      <b>Descubra o tamanho</b>
+      <small>Altura e peso dizem mais do que a idade.</small>
+      <div class="achar-campos">
+        <label for="h-alt">Altura (cm)<input id="h-alt" type="number" inputmode="numeric" min="70" max="190" placeholder="Ex.: 128" required></label>
+        <label for="h-peso">Peso (kg)<input id="h-peso" type="number" inputmode="numeric" min="8" max="90" placeholder="Ex.: 27"></label>
+        <button type="submit">Ver o tamanho</button>
+      </div>
+      <div class="achar-res" id="h-res" aria-live="polite"></div>
+    </form>
   </div>
+  <div class="foto"><img src="../assets/hd-pai-ajusta.jpg" alt="Pai ajudando o filho a vestir o paletó" width="1040" height="1280"></div>
 </section>
 <div class="selos">
   <div><b>Envio para todo o Brasil</b>embalado na sacola da marca</div>
@@ -198,8 +219,7 @@ footer b{color:#fff;display:block;margin-bottom:4px;font-weight:600}
   <div class="wrap">
     <img src="../assets/loja-letreiro.jpg" alt="Loja da Social Kids em Paraguaçu" style="object-position:50% 20%">
     <div>
-      <span class="rot">Sobre a Social Kids</span>
-      <q>Moda infantil com propósito.</q>
+      <h2>Moda infantil com propósito.</h2>
       <p>Uma loja de família em Paraguaçu/MG. Cada terno é pensado para a criança se sentir bem e aproveitar o dia: casamento, batizado, formatura ou a foto de Natal com o pai. Varejo e atacado, com envio para todo o Brasil.</p>
     </div>
   </div>
@@ -214,9 +234,9 @@ footer b{color:#fff;display:block;margin-bottom:4px;font-weight:600}
 </footer>
 
 <div class="veu" id="veu"></div>
-<aside class="gav" id="gav-sac"><div class="cab"><h3>Sua sacola</h3><button class="x" data-fechar>×</button></div><div class="corpo" id="itens"></div><div class="pe"><div class="tot"><span>Total</span><span id="tot">R$ 0,00</span></div><div class="pag"><span>Pix</span><span>Cartão</span><span>Boleto</span><span>Frete pelo CEP</span></div><button class="fin" id="fin">Finalizar pedido</button></div></aside>
-<aside class="gav" id="gav-prod"><div class="cab"><h3>Detalhes</h3><button class="x" data-fechar>×</button></div><div class="corpo pp" id="pp"></div></aside>
-<aside class="gav" id="gav-tam"><div class="cab"><h3>Descubra o tamanho</h3><button class="x" data-fechar>×</button></div><div class="corpo">
+<aside data-ui class="gav" id="gav-sac"><div class="cab"><h3>Sua sacola</h3><button class="x" data-fechar>×</button></div><div class="corpo" id="itens"></div><div class="pe"><div class="tot"><span>Total</span><span id="tot">R$ 0,00</span></div><div class="pag"><span>Pix</span><span>Cartão</span><span>Boleto</span><span>Frete pelo CEP</span></div><button class="fin" id="fin">Finalizar pedido</button></div></aside>
+<aside data-ui class="gav" id="gav-prod"><div class="cab"><h3>Detalhes</h3><button class="x" data-fechar>×</button></div><div class="corpo pp" id="pp"></div></aside>
+<aside data-ui class="gav" id="gav-tam"><div class="cab"><h3>Descubra o tamanho</h3><button class="x" data-fechar>×</button></div><div class="corpo">
   <p style="color:var(--cinza);margin-bottom:16px">Altura e peso dizem mais do que a idade. Preencha e veja o tamanho sugerido.</p>
   <div class="campo"><label for="t-alt">Altura da criança (cm)</label><input id="t-alt" type="number" inputmode="numeric" min="70" max="190" placeholder="Ex.: 128"></div>
   <div class="campo"><label for="t-peso">Peso (kg)</label><input id="t-peso" type="number" inputmode="numeric" min="8" max="90" placeholder="Ex.: 27"></div>

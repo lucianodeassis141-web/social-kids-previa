@@ -65,4 +65,11 @@ $('veu').onclick=fechar;document.querySelectorAll('[data-fechar]').forEach(b=>b.
 $('q').oninput=desenhar;
 $('fin').onclick=()=>{if(!sac.some(x=>x.q>0)){toast('Escolha um produto primeiro');return;}toast('Na loja real, aqui entra o pagamento por Pix, cartão ou boleto. Nesta demonstração o pedido não é enviado.');};
 let tt;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2800);}
+$('achar').onsubmit=e=>{e.preventDefault();const alt=+$('h-alt').value,peso=+$('h-peso').value;if(!alt){toast('Informe a altura da criança');return;}
+ let i=TAB.findIndex(x=>alt<=x[1]);if(i<0)i=TAB.length-1;const pesado=peso&&peso>TAB[i][2]&&i<TAB.length-1;if(pesado)i++;sugerido=TAB[i][0];
+ $('t-alt').value=alt;if(peso)$('t-peso').value=peso;
+ $('h-res').innerHTML=`<span class="n">${sugerido}</span><p>Tamanho sugerido para ${alt} cm${peso?' e '+peso+' kg':''}.${pesado?' Subimos um número pelo peso.':''} Ele já vem marcado em cada terno. <a href="#produtos">Ver os ternos</a></p>`;};
 desenharCats();desenhar();atual();
+/* entrada dos produtos e das faixas ao rolar */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:700,easing:'cubic-bezier(.16,1,.3,1)',delay:(e.target.dataset.i||0)*70,fill:'backwards'});io.unobserve(e.target);}}),{threshold:.1});
+ const vigiar=()=>document.querySelectorAll('.prod,.tam-faixa .wrap>*,.lojista .wrap>*,.sobre .wrap>*,.selos>div').forEach((el,i)=>{if(!el.dataset.v){el.dataset.v=1;el.dataset.i=i%4;io.observe(el);}});vigiar();new MutationObserver(vigiar).observe($('grade'),{childList:true});}
