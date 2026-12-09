@@ -17,7 +17,7 @@
 
 <header class="nav">
   <a class="marca" href="#topo" aria-label="Social Kids e Intensolve, voltar ao início"><img src="assets/logo-branca.png" alt="Social Kids" width="88" height="44"><span class="x">e</span><span class="intens">Intensolve</span></a>
-  <nav aria-label="Seções"><a href="#atendente">A atendente</a><a href="#mercado">Mercado Livre</a><a href="#site">O site</a><a href="#por-que">Por que nós</a></nav>
+  <nav aria-label="Seções"><a href="#atendente">A atendente</a><a href="#mercado">Mercado Livre</a><a href="#site">O site</a><a href="#painel">O painel</a><a href="#por-que">Por que nós</a></nav>
   <a class="bt bt-claro" href="loja/index.html" target="_blank" rel="noopener">Abrir o site novo</a>
 </header>
 
@@ -129,18 +129,29 @@
 
 <section class="painel-sec" id="painel" aria-labelledby="pn-t">
   <div class="pn-cab">
-    <h2 class="surge" id="pn-t">Todo pedido num lugar.</h2>
-    <p class="lead surge">Site, atacado, Mercado Livre, Shopee, TikTok Shop e WhatsApp no mesmo painel, cada pedido com a data da festa. Toque num pedido para andar com ele: o vídeo do processo abre junto e, quando sai, a mensagem para a família já vai escrita.</p>
+    <h2 class="surge" id="pn-t">O painel da loja.</h2>
+    <p class="lead surge">Preço, estoque de cada tamanho, o topo do site e os pedidos de todos os canais, num lugar só. Mude um preço aqui e abra o site novo: ele já mudou.</p>
   </div>
-  <div class="painel surge" data-ui>
-    <div class="p-top"><b>Pedidos de hoje</b><span class="selo">Demonstração · dados fictícios</span></div>
-    <div class="kpis">
-      <div><small>Pedidos hoje</small><b>7</b></div>
-      <div><small>Para separar</small><b id="k-sep">4</b></div>
-      <div><small>Prontos</small><b id="k-pronto">2</b></div>
-      <div><small>Enviados</small><b id="k-env">1</b></div>
+  <div class="adm surge" data-ui id="adm">
+   <div class="adm-in">
+    <aside class="adm-lado">
+      <img class="adm-logo" src="assets/logo-escura.png" alt="Social Kids" width="668" height="528" loading="lazy">
+      <p class="adm-esc">Loja · Paraguaçu/MG</p>
+      <nav class="adm-nav" aria-label="Telas do painel">
+        <button type="button" data-v="produtos"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 8.6V3a.5.5 0 0 1 .5-.5h5.6l5 5a1 1 0 0 1 0 1.4l-4.2 4.2a1 1 0 0 1-1.4 0z"/><circle cx="5.5" cy="5.5" r="1"/></svg>Produtos</button>
+        <button type="button" data-v="estoque"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 5 8 2.5 13.5 5v6L8 13.5 2.5 11z"/><path d="M2.5 5 8 7.5 13.5 5M8 7.5v6"/></svg>Estoque</button>
+        <button type="button" data-v="pedidos"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 2.5h9v11l-1.5-1-1.5 1-1.5-1-1.5 1-1.5-1-1.5 1z"/><path d="M6 6h4M6 8.5h4"/></svg>Pedidos<i id="n-ped" aria-label="pedidos para separar"></i></button>
+        <button type="button" data-v="site"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="12" height="8.5" rx="1"/><path d="M6 13.5h4"/></svg>Site</button>
+      </nav>
+      <p class="adm-demo">Demonstração: estoque e pedidos fictícios. O que você mudar fica só neste navegador.</p>
+      <div class="adm-eu"><span>A</span>Andreia</div>
+    </aside>
+    <div class="adm-topo">
+      <label class="adm-busca"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="sr">Buscar no painel</span><input id="adm-q" type="search" placeholder="Buscar produto ou cliente" autocomplete="off"></label>
+      <a class="adm-ver" href="loja/index.html" target="_blank" rel="noopener">Abrir o site</a>
     </div>
-    <div class="colunas" id="colunas"></div>
+    <div class="adm-folha" id="adm-folha"><p class="adm-sem">O painel de demonstração precisa de JavaScript ligado.</p></div>
+   </div>
   </div>
 </section>
 
@@ -166,7 +177,16 @@
 </main>
 
 <footer class="rodape">
-  <img class="rod-logo" src="assets/logo-branca.png" alt="Social Kids" width="600" height="300" loading="lazy">
+  <div class="rod-a">
+    <img class="rod-logo" src="assets/logo-branca.png" alt="Social Kids" width="668" height="528" loading="lazy">
+    <nav class="rod-nav" aria-label="Nesta apresentação">
+      <a href="#atendente">A atendente</a><a href="#mercado">Mercado Livre</a><a href="#site">O site novo</a><a href="#painel">O painel da loja</a><a href="#por-que">Por que nós</a><a href="loja/index.html" target="_blank" rel="noopener">Abrir o site</a>
+    </nav>
+  </div>
+  <figure class="rod-foto">
+    <img src="assets/loja-letreiro.jpg" alt="Na loja da Social Kids, embaixo do letreiro dourado" width="1031" height="1100" loading="lazy">
+    <figcaption>A loja: Av. Dr. Domingos Condé, 82, Parque dos Pinheiros, Paraguaçu/MG.</figcaption>
+  </figure>
   <div class="rod-linhas">
     <p><b>Intensolve</b> · apresentação preparada para a Social Kids em 09/12/2026</p>
     <p>Fotos, produtos e preços do Instagram e do site da Social Kids. O que é demonstração está marcado.</p>
@@ -174,6 +194,7 @@
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
+<script src="catalogo.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
